@@ -1,0 +1,14 @@
+#!/bin/sh
+# Pre-push hook: run fast tests if a test setup exists, otherwise skip with a message.
+
+if [ -d apps/backend/tests ] && command -v uv >/dev/null 2>&1; then
+  echo "Running fast tests before push..."
+  (cd apps/backend && uv run -m pytest -m "not live") || exit 1
+elif [ -d apps/frontend/tests ] && command -v npm >/dev/null 2>&1; then
+  echo "Running frontend tests before push..."
+  npm test || exit 1
+else
+  echo "Skipping pre-push: no test setup exists."
+fi
+
+exit 0
