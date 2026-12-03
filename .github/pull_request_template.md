@@ -1,5 +1,0 @@
-- [ ] Fast tests pass (`uv run -m pytest -m "not live"`)
-- [ ] Live check passed or marked waiting for key in docs/STATUS.md
-- [ ] docs/STATUS.md updated
-- [ ] No secrets in code, tests, docs, or commits
-- [ ] Migrations reviewed (if any)
